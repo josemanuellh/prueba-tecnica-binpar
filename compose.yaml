@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    ports:
+      - "${PUERTO:-3000}:3000"
+    environment:
+      # Vacías por defecto: sin clave, la aplicación arranca en modo reducido.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}

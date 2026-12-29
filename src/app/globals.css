@@ -1,0 +1,73 @@
+/*
+ * La estética sale de las placas fotográficas de observatorio: se trabajaba en
+ * negativo, cielo claro y astros negros, y se anotaba encima con lápices de color.
+ */
+:root {
+  --placa: #e4e8e8;
+  --papel: #f5f7f6;
+  --tinta: #14181b;
+  --tinta-suave: #49535a;
+  --linea: #bcc4c5;
+  --rojo: #b92d1a;
+  --azul: #1c4bc4;
+  --radio: 4px;
+  --margen: clamp(1rem, 4vw, 3rem);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--placa);
+  color: var(--tinta);
+  font-family: var(--fuente), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+h1, h2, h3 { margin: 0; line-height: 1.08; font-stretch: 118%; font-weight: 650; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
+h2 { font-size: clamp(1.55rem, 3vw, 2.25rem); }
+h3 { font-size: 1.125rem; font-stretch: 108%; line-height: 1.25; }
+p { margin: 0; max-width: 62ch; text-wrap: pretty; }
+a { color: var(--azul); text-underline-offset: 0.18em; }
+button, input, textarea, select { font: inherit; color: inherit; }
+canvas, svg { display: block; max-width: 100%; }
+
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--tinta);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--tinta);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+.boton:hover { background: var(--papel); }
+.boton:disabled { opacity: 0.5; cursor: not-allowed; }
+.boton[data-principal] { background: var(--tinta); color: var(--papel); }
+.boton[data-principal]:hover:not(:disabled) { background: #333c41; }
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.saltar { position: absolute; left: 1rem; top: -5rem; z-index: 20; background: var(--papel); }
+.saltar:focus { top: 0.75rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

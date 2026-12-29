@@ -1,0 +1,8 @@
+.pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 3rem; max-width: 92rem; margin: 0 auto; padding: 0 var(--margen) 8rem; }
+.contenido { display: grid; gap: clamp(4rem, 9vw, 7rem); padding-top: clamp(2rem, 5vw, 4rem); min-width: 0; }
+.seccion { display: grid; gap: 1.75rem; min-width: 0; }
+.entradilla { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--tinta-suave); }
+.enlaces { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+@media (min-width: 70rem) {
+  .pagina { grid-template-columns: minmax(0, 1fr) 24rem; padding-bottom: 5rem; }
+}

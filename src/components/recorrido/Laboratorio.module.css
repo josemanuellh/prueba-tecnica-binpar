@@ -1,0 +1,30 @@
+.laboratorio { display: grid; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); min-width: 0; }
+.escena { width: 100%; height: auto; max-height: 42dvh; }
+.zoom { transition: transform 0.7s ease-out; }
+.tierra { fill: var(--tinta); }
+.canon { stroke: var(--tinta); stroke-width: 6; vector-effect: non-scaling-stroke; }
+.rastro, .rastroViejo { fill: none; stroke: var(--rojo); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.rastroViejo { stroke: var(--tinta-suave); stroke-width: 1; opacity: 0.65; }
+.bala { stroke: var(--rojo); stroke-width: 13; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; padding: 1rem 1.25rem 0; border-top: 1px solid var(--linea); }
+.controles > div { flex: 1 1 14rem; }
+.controles[data-columnas] > div { flex-basis: 9rem; }
+.resultado { padding: 0.75rem 1.25rem 1.25rem; min-height: 5.2rem; }
+.nota { padding: 0.75rem 1.25rem 1.25rem; color: var(--tinta-suave); font-size: 0.9375rem; }
+
+.cuerpo { cursor: grab; touch-action: none; }
+.cuerpo:active { cursor: grabbing; }
+.primero { fill: var(--rojo); }
+.segundo { fill: var(--azul); }
+.masa { fill: #fff; font-size: 19px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.regla { stroke: var(--tinta-suave); stroke-dasharray: 2 6; }
+
+.formula { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; padding: 0.75rem 1.25rem; border-top: 1px solid var(--linea); }
+.formula .resultado { flex: 1 1 16rem; padding: 0; min-height: 3.2rem; }
+.ecuacion { display: flex; align-items: center; gap: 0.6rem; min-width: 11.5rem; font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ecuacion sup { font-size: 0.6em; line-height: 0; }
+.fraccion { display: inline-grid; text-align: center; line-height: 1.35; }
+.fraccion > :first-child { border-bottom: 2px solid var(--tinta); padding: 0 0.3rem; }
+.textoPrimero { color: var(--rojo); }
+.textoSegundo { color: var(--azul); }

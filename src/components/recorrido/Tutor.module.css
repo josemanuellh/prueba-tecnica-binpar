@@ -1,0 +1,39 @@
+.tutor { position: fixed; inset: auto 0 0; z-index: 9; display: flex; flex-direction: column; max-height: 58dvh; background: var(--papel); border-top: 2px solid var(--tinta); }
+.asa { display: flex; flex: none; justify-content: space-between; align-items: center; width: 100%; min-height: 3.25rem; padding: 0 var(--margen); border: 0; background: var(--tinta); color: var(--papel); font-weight: 600; cursor: pointer; }
+.asa:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.panel { display: none; flex-direction: column; min-height: 0; padding: 0.75rem var(--margen) max(0.75rem, env(safe-area-inset-bottom)); overflow-y: auto; }
+.tutor[data-abierto] .panel { display: flex; }
+
+.perfil { flex: none; display: grid; gap: 0.2rem; margin: 0; padding: 0 0 0.75rem; list-style: none; font-size: 0.9375rem; border-bottom: 1px solid var(--linea); }
+.perfil li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+.nivel { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--tinta-suave); }
+.nivel[data-nivel="dudoso"] { color: var(--rojo); }
+.nivel[data-nivel="demostrado"] { color: var(--tinta); font-weight: 650; }
+.nivel > span { display: inline-flex; gap: 3px; }
+.nivel i { width: 9px; height: 9px; border: 1.5px solid currentColor; border-radius: 50%; }
+.nivel i[data-lleno] { background: currentColor; }
+
+.mensajes { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.9rem; min-height: 9rem; padding: 1rem 0; overflow-y: auto; }
+.mensaje { max-width: 94%; }
+.mensaje p { white-space: pre-line; overflow-wrap: anywhere; }
+.mensaje[data-rol="usuario"] { align-self: flex-end; padding: 0.5rem 0.8rem; background: var(--placa); border-radius: var(--radio); }
+.pensando { color: var(--tinta-suave); }
+.acciones { margin: 0.4rem 0 0; padding: 0 0 0 0.75rem; border-left: 3px solid var(--rojo); list-style: none; font-size: 0.9375rem; color: var(--tinta-suave); }
+.error { color: var(--rojo); font-weight: 600; }
+.sugerencias { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.sugerencias :global(.boton) { font-size: 0.9375rem; text-align: left; }
+
+.formulario { display: flex; flex: none; gap: 0.5rem; align-items: flex-end; padding-top: 0.75rem; }
+.formulario textarea { flex: 1; min-width: 0; padding: 0.5rem 0.7rem; border: 1px solid var(--tinta-suave); border-radius: var(--radio); background: #fff; resize: none; line-height: 1.4; }
+.formulario textarea::placeholder { color: var(--tinta-suave); }
+
+.reducido { display: grid; justify-items: start; gap: 0.75rem; padding-top: 1rem; }
+.aviso { padding-top: 0.75rem; border-top: 1px solid var(--linea); font-size: 0.9375rem; color: var(--tinta-suave); }
+
+@media (max-width: 69.99rem) { .mensajes { flex: none; max-height: none; overflow: visible; min-height: 0; } }
+
+@media (min-width: 70rem) {
+  .tutor { position: sticky; top: 5rem; align-self: start; margin-top: clamp(2rem, 5vw, 4rem); max-height: calc(100dvh - 6.5rem); border: 1px solid var(--linea); border-radius: var(--radio); }
+  .asa { display: none; }
+  .panel { display: flex; flex: 1; padding: 1rem 1.25rem 1.25rem; }
+}

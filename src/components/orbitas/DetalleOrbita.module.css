@@ -1,0 +1,37 @@
+.pagina { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 3rem; max-width: 92rem; margin: 0 auto; padding: 1rem var(--margen) 4rem; }
+.migas, .vecinas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; }
+.migas a, .vecinas a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.vecinas { border-top: 1px solid var(--linea); padding-top: 1rem; }
+
+.visor { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); min-width: 0; align-self: start; }
+.placa { height: clamp(17rem, min(58dvh, 85vw), 42rem); }
+.tiempo, .controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; padding: 0.9rem 1.1rem; border-top: 1px solid var(--linea); }
+.tiempo :global(.boton) { min-width: 8.2rem; }
+.tiempo input { flex: 1 1 10rem; min-width: 0; height: 2.75rem; margin: 0; accent-color: var(--rojo); cursor: pointer; }
+.vuelta { min-width: 8.5rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.controles { justify-content: space-between; }
+.ritmos { display: flex; align-items: center; margin: 0; padding: 0; border: 0; }
+.ritmos legend { float: left; padding: 0 0.4rem 0 0; }
+.ritmos label { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.6rem; border-bottom: 3px solid transparent; cursor: pointer; font-variant-numeric: tabular-nums; }
+.ritmos label:has(:checked) { border-bottom-color: var(--rojo); font-weight: 650; }
+.ritmos label:has(:focus-visible) { outline: 3px solid var(--azul); }
+.ritmos input { position: absolute; opacity: 0; pointer-events: none; }
+.casilla { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; cursor: pointer; }
+.casilla input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--tinta); }
+
+.texto { display: grid; align-content: start; gap: 1.25rem; min-width: 0; }
+.texto h1 { font-size: clamp(2rem, 4vw, 3rem); }
+.empujon { display: grid; justify-items: start; gap: 0.6rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); }
+.empujon > div { width: 100%; }
+.empujon h2, .datos h2 { font-size: 1.3rem; }
+
+.datos { display: grid; gap: 0.75rem; }
+.datos dl { margin: 0; }
+.datos dl > div { display: grid; grid-template-columns: minmax(8rem, 15rem) minmax(0, 1fr); gap: 0 1rem; padding: 0.5rem 0; border-top: 1px solid var(--linea); }
+.datos dt, .datos > p { color: var(--tinta-suave); }
+.datos dd { margin: 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 34rem) { .datos dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 64rem) {
+  .pagina { grid-template-columns: minmax(0, 1fr) 24rem; }
+  .migas, .datos, .vecinas { grid-column: 1 / -1; }
+}

@@ -1,0 +1,22 @@
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 0 var(--margen);
+  background: var(--placa);
+  border-bottom: 1px solid var(--linea);
+}
+.marca { color: var(--tinta); font-weight: 700; font-stretch: 118%; text-decoration: none; white-space: nowrap; }
+.lista { display: flex; gap: clamp(0.9rem, 3vw, 2rem); margin: 0; padding: 0; list-style: none; }
+.enlace { display: flex; align-items: center; min-height: 3.5rem; color: var(--tinta-suave); text-decoration: none; border-bottom: 3px solid transparent; border-top: 3px solid transparent; white-space: nowrap; }
+.enlace:hover { color: var(--tinta); }
+.enlace[aria-current] { color: var(--tinta); font-weight: 600; border-bottom-color: var(--rojo); }
+@media (max-width: 34rem) {
+  .cabecera { flex-direction: column; align-items: stretch; padding-top: 0.6rem; }
+  .lista { justify-content: space-between; }
+  .enlace { min-height: 2.75rem; }
+}

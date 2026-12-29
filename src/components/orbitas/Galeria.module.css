@@ -1,0 +1,23 @@
+.pagina { display: grid; gap: 2rem; max-width: 92rem; margin: 0 auto; padding: clamp(2rem, 5vw, 4rem) var(--margen) 5rem; }
+.cabecera { display: grid; gap: 1rem; }
+.cabecera p { font-size: clamp(1.1rem, 1.6vw, 1.3rem); color: var(--tinta-suave); }
+
+.filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
+.grupo { display: flex; margin: 0; padding: 0; border: 1.5px solid var(--tinta); border-radius: var(--radio); }
+.grupo label { display: flex; align-items: center; min-height: 2.6rem; padding: 0 1rem; cursor: pointer; }
+.grupo label:hover { background: var(--papel); }
+.grupo label:has(:checked) { background: var(--tinta); color: var(--papel); font-weight: 600; }
+.grupo label:has(:focus-visible) { outline: 3px solid var(--azul); outline-offset: 3px; }
+.grupo input { position: absolute; opacity: 0; pointer-events: none; }
+.orden { display: flex; align-items: center; gap: 0.6rem; }
+.orden select { min-height: 2.75rem; padding: 0 0.7rem; border: 1.5px solid var(--tinta); border-radius: var(--radio); background: var(--placa); }
+
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.tarjeta { display: grid; color: inherit; text-decoration: none; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--radio); }
+.tarjeta:hover { border-color: var(--tinta); }
+.placa { aspect-ratio: 4 / 3; }
+.pie { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 1rem; align-items: baseline; padding: 0.9rem 1.1rem 1.1rem; border-top: 1px solid var(--linea); }
+.pie h2 { font-size: 1.3rem; }
+.pie p { line-height: 1.4; }
+.pie span { color: var(--tinta-suave); font-size: 0.9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.salida { color: var(--tinta-suave); }
